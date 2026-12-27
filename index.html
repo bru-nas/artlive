@@ -967,15 +967,23 @@ html:has(#ov.on) #pgs{opacity:0!important}
 @media(max-width:700px){.gf .gfc.wd{aspect-ratio:16/10!important}}
 @media(min-width:900px){.gf .gfc{aspect-ratio:4/3!important}.gf .gfc.wd{aspect-ratio:16/6!important}}
 
+
+/* videos com animacao */
+.pvc.rv{opacity:0;transform:translateY(46px) scale(.94);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)!important}
+.pvc.rv.vis{opacity:1;transform:none!important}
+.pvc:nth-child(4n+2){transition-delay:.12s!important}.pvc:nth-child(4n+3){transition-delay:.24s!important}.pvc:nth-child(4n+4){transition-delay:.36s!important}
+
+.gh{display:flex!important;align-items:center;gap:clamp(14px,2vw,24px)}
+.gh u{flex:0 0 clamp(40px,7vw,90px);height:2px;background:linear-gradient(90deg,#8c6a3a,#fff1cf);box-shadow:0 0 14px rgba(226,184,122,.6);text-decoration:none}
 </style></head><body id="top"><div id="gcv"></div>
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
 <header>
  <a class="logo" href="#top" aria-label="Artlive"><img src="logo-nav.png" alt="Artlive"></a>
- <nav class="dn" aria-label="Menu"><a href="#top" class="cur">Início</a><a href="#sobre"><span>Anderson <em>Féboli</em></span></a><a href="videos.html">Vídeos</a><a href="galeria.html">Galeria de fotos</a><a href="#formatos">Formatos</a><a href="localizacao.html">Localização</a><a href="agenda.html">Agenda</a><a href="#contato">Contato</a><div class="dl" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button><button type="button" data-l="it">IT</button></div></nav>
+ <nav class="dn" aria-label="Menu"><a href="#top" class="cur">Início</a><a href="#sobre"><span>Anderson <em>Féboli</em></span></a><a href="videos.html">Vídeos</a><a href="galeria.html">Galeria de fotos</a><a href="agenda.html">Agenda</a><a href="#contato">Contato</a><div class="dl" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button><button type="button" data-l="it">IT</button></div></nav>
  <div class="hr"><button class="menu rim" id="mb" aria-label="Menu"><i></i><i></i><img class="am" src="a-mark.png" alt=""><span class="ml">MENU</span></button></div>
 </header>
-<div class="ov" id="ov"><button class="x" id="mx" aria-label="Fechar">×</button><div class="ovp"><div class="lgs" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button><button type="button" data-l="it">IT</button></div><a href="#top">Início</a><a href="#sobre"><span>Anderson <em>Féboli</em></span></a><a href="videos.html">Vídeos</a><a href="galeria.html">Galeria de fotos</a><a href="#formatos">Formatos</a><a href="localizacao.html">Localização</a><a href="agenda.html">Agenda</a><a href="#contato">Contato</a><div class="ovc"><span>Contato</span><a href="https://wa.me/5519981230309" target="_blank" rel="noopener">(19) 98123-0309</a><a href="mailto:artliveoficial@gmail.com">artliveoficial@gmail.com</a></div><div class="ovs"><a class="ic" href="https://instagram.com/oandersonmusico" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg></a><a class="ic" href="https://wa.me/5519981230309" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8z"/><path d="M9.2 8.8c.3 2.6 2.4 4.7 5 5l1-1.2-1.6-.9-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-.9-1.6z"/></svg></a><a class="ic" href="mailto:artliveoficial@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div></div>
+<div class="ov" id="ov"><button class="x" id="mx" aria-label="Fechar">×</button><div class="ovp"><div class="lgs" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button><button type="button" data-l="it">IT</button></div><a href="#top">Início</a><a href="#sobre"><span>Anderson <em>Féboli</em></span></a><a href="videos.html">Vídeos</a><a href="galeria.html">Galeria de fotos</a><a href="agenda.html">Agenda</a><a href="#contato">Contato</a><div class="ovc"><span>Contato</span><a href="https://wa.me/5519981230309" target="_blank" rel="noopener">(19) 98123-0309</a><a href="mailto:artliveoficial@gmail.com">artliveoficial@gmail.com</a></div><div class="ovs"><a class="ic" href="https://instagram.com/oandersonmusico" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg></a><a class="ic" href="https://wa.me/5519981230309" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8z"/><path d="M9.2 8.8c.3 2.6 2.4 4.7 5 5l1-1.2-1.6-.9-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-.9-1.6z"/></svg></a><a class="ic" href="mailto:artliveoficial@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div></div>
 
 <section class="hero">
 <div class="copy">
@@ -1005,7 +1013,7 @@ html:has(#ov.on) #pgs{opacity:0!important}
 <div class="wrap">
   <div class="cards">
    <a class="card rim rv" href="#cerimonia"><img class="ph" src="ph1.jpg" alt="Casal com Anderson Féboli" loading="lazy"><div class="t"><span>01</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></div><div><h3>A Cerimônia</h3></div><p>Repertório inédito e arranjos exclusivos.</p></a>
-   <a class="card rim rv" href="#formatos"><img class="ph" src="ph2.jpg" alt="Noivos com os músicos" loading="lazy"><div class="t"><span>02</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></div><div><h3>A Recepção</h3></div><p>Do jantar à pista, a trilha certa para cada momento.</p></a>
+   
    <a class="card rim rv" href="#experiencia"><img class="ph" src="ph3.jpg" alt="Piano de cauda branco no salão" loading="lazy"><div class="t"><span>03</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 10 10 2M4 2h6v6"/></svg></div><div><h3>A Experiência</h3></div><p>Tudo conectado, do primeiro acorde à última música.</p></a>
   </div><script>(function(){var e=document.currentScript.previousElementSibling,c=e&&e.children[1];if(innerWidth<900&&c){e.style.scrollBehavior="auto";e.scrollLeft=c.offsetLeft-(e.clientWidth-c.offsetWidth)/2}})()</script>
 
@@ -1247,9 +1255,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")mp.classList.remove("open")})
 <script>(function(){const v=document.getElementById("fvid"),pl=document.getElementById("pl");if(!v||!pl)return;
 const B=/\/(BR|EN|IT)\//.test(location.pathname)?"../":"";
 const S=[{s:"video-destaque.mp4",p:"video-destaque.jpg",r:1280/720,l:{pt:"Casamento na Itália",en:"Wedding in Italy",it:"Matrimonio in Italia"}},
-{s:"video/hero-jardim-dia.mp4",p:"video/hero-jardim-dia.jpg",r:848/480,l:"Artlive"},
-{s:"video/hero-jardim-noite.mp4",p:"video/hero-jardim-noite.jpg",r:480/848,l:"Artlive"},
-{s:"video/hero-ultimo.mp4",p:"video/hero-ultimo.jpg",r:480/848,l:"Artlive"}];
+{s:"video/hero-jardim-dia.mp4",p:"video/hero-jardim-dia.jpg",r:848/480,l:"Artlive"}];
 let k=0;const lb=document.getElementById("plb");
 const lab=x=>typeof x.l==="string"?x.l:(x.l[(document.documentElement.lang||"pt").slice(0,2)]||x.l.pt);
 const show=n=>{const was=!v.paused;k=(n+S.length)%S.length;const x=S[k];v.pause();pl.style.setProperty("--r",x.r);
