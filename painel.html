@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel de controle · Artlive</title>
+<link rel="icon" href="favicon-a.png">
+<style>
+@font-face{font-family:'Playfair Display';src:url(fonts/playfair-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Playfair Display';src:url(fonts/playfair-display-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-300-normal.woff2) format('woff2');font-weight:300}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500}
+:root{--ink:#171713;--ink2:#23241e;--paper:#f4f2ef;--g1:#fff1cf;--g2:#e2b87a;--g3:#b08550;--line:rgba(226,184,122,.28);--bad:#e08a7a;--ok:#9fd39a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 15px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.top img{height:44px}
+.top h1{font-size:22px;letter-spacing:.04em}
+.top small{display:block;color:#bfb49c;font-size:12px}
+.btn{background:linear-gradient(135deg,var(--g2),var(--g3));color:#1b1a14;border:0;border-radius:30px;padding:12px 22px;font-weight:500;cursor:pointer;letter-spacing:.03em}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:none;color:var(--g1);border:1px solid var(--line)}
+.btn.sm{padding:8px 16px;font-size:13px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin:0 0 6px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=search],select,textarea{width:100%;background:#12120e;border:1px solid var(--line);border-radius:10px;padding:12px 13px;color:var(--paper)}
+textarea{min-height:90px;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g2);outline-offset:0}
+.row{display:grid;gap:12px}
+.two{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:none;border:1px solid var(--line);border-radius:30px;padding:10px 18px;cursor:pointer;color:#d9cfb8}
+.tabs button.on{background:linear-gradient(135deg,var(--g2),var(--g3));color:#1b1a14;border-color:transparent;font-weight:500}
+.msg{padding:11px 14px;border-radius:10px;margin:12px 0;font-size:14px}
+.msg.bad{background:rgba(224,138,122,.12);border:1px solid rgba(224,138,122,.5);color:#f3c5bb}
+.msg.ok{background:rgba(159,211,154,.1);border:1px solid rgba(159,211,154,.45);color:#cdeac9}
+.msg.info{background:rgba(226,184,122,.08);border:1px solid var(--line);color:#e8dcc3}
+.login{max-width:440px;margin:6vh auto 0}
+.login h1{font-size:26px;text-align:center;margin:10px 0 4px}
+.login p.sub{text-align:center;color:#bfb49c;margin:0 0 18px}
+.login .logo{display:block;width:170px;margin:0 auto}
+.sw{display:flex;gap:6px;margin:16px 0}
+.sw button{flex:1;background:none;border:1px solid var(--line);border-radius:10px;padding:10px 6px;cursor:pointer;font-size:13px;color:#d9cfb8}
+.sw button.on{border-color:var(--g2);color:var(--g1)}
+.hint{color:#bfb49c;font-size:13px;margin:6px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.tools>div{flex:1;min-width:200px}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.02)}
+.item .meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;font-size:12px;color:#bfb49c}
+.item .meta b{color:var(--g2);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#d9cfb8;cursor:pointer;margin:0;text-transform:none;letter-spacing:0}
+.chk input{width:18px;height:18px;accent-color:var(--g2)}
+.edited{color:var(--ok);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ph{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#12120e;display:flex;flex-direction:column}
+.ph .im{aspect-ratio:4/3;background:#0b0b08 center/cover no-repeat;position:relative}
+.ph .im.vd{display:grid;place-content:center;color:var(--g2);font-size:13px;text-align:center;padding:8px}
+.ph .im span{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);padding:3px 9px;border-radius:20px;font-size:11px;color:var(--g1)}
+.ph .bd{padding:10px;display:grid;gap:8px}
+.ph .bd .btn{width:100%}
+.fl{position:fixed;left:0;right:0;bottom:0;background:rgba(18,18,14,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:30}
+.fl .btn{min-width:200px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#0b0b08;border:1px solid var(--g2);color:var(--g1);padding:11px 18px;border-radius:30px;z-index:50;font-size:14px;max-width:92vw;text-align:center;box-shadow:0 8px 30px #000a}
+.toast.bad{border-color:var(--bad);color:#f3c5bb}
+.trk{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.trk .ar{display:flex;flex-direction:column;gap:4px}
+.trk .ar button{background:none;border:1px solid var(--line);border-radius:8px;width:34px;height:28px;cursor:pointer;color:var(--g1)}
+.trk .ac{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.trk.off{opacity:.55}
+.pv{display:grid;gap:14px;justify-items:center;margin-top:20px}
+.pv canvas{width:100%;max-width:520px;height:auto;box-shadow:0 8px 30px #000a;background:#fff}
+.hid{display:none!important}
+.sp{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--g2);border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ENTRADA -->
+<div id="vLogin" class="login hid">
+  <img class="logo" src="logo.png" alt="Artlive">
+  <h1>Painel de controle</h1>
+  <p class="sub">Aqui você edita o seu site.</p>
+  <div class="card">
+    <div class="sw">
+      <button type="button" data-m="in" class="on">Entrar</button>
+      <button type="button" data-m="up">Primeiro acesso</button>
+      <button type="button" data-m="rs">Esqueci a senha</button>
+    </div>
+    <form id="fLogin" autocomplete="on" class="row">
+      <div><label for="lEmail">Seu e-mail</label><input id="lEmail" type="email" autocomplete="username" required></div>
+      <div id="gPass"><label for="lPass">Senha</label><input id="lPass" type="password" autocomplete="current-password" minlength="6"></div>
+      <div id="gPass2" class="hid"><label for="lPass2">Repita a senha</label><input id="lPass2" type="password" autocomplete="new-password" minlength="6"></div>
+      <p class="hint hid" id="hUp">No primeiro acesso você cria a sua senha (mínimo de 6 caracteres). Depois enviamos um e-mail para confirmar que o endereço é seu.</p>
+      <p class="hint hid" id="hRs">Enviamos um link para o seu e-mail para você criar uma senha nova.</p>
+      <div id="lMsg"></div>
+      <button class="btn" id="lGo" type="submit">Entrar</button>
+    </form>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div id="vApp" class="hid">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:14px"><img src="logo-nav.png" alt="Artlive"><div><h1>Painel de controle</h1><small id="who"></small></div></div>
+    <button class="btn ghost sm" id="bOut" type="button">Sair</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-t="txt" class="on" type="button">Textos</button>
+    <button data-t="fot" type="button">Fotos</button>
+    <button data-t="vid" type="button">Vídeos</button>
+    <button data-t="mus" type="button">Músicas</button>
+    <button data-t="con" type="button">Contatos</button>
+    <button data-t="doc" type="button">Proposta e contrato</button>
+  </div>
+  <div id="pane"></div>
+</div>
+
+</div>
+<div id="toast" class="toast hid"></div>
+<script src="lib/jspdf.umd.min.js"></script>
+<script>
+(function(){
+"use strict";
+var KEY="AIzaSyB6LDJrQFlLAKbn1eB6oAHq_t2a3NNMJac";
+var DB="https://artlive-732a0-default-rtdb.firebaseio.com";
+var AUTH="https://identitytoolkit.googleapis.com/v1/accounts:";
+var PAGES=[
+ {k:"BR",also:["index"],url:"BR/index.html",nome:"Início (português)"},
+ {k:"EN",url:"EN/index.html",nome:"Início (inglês)"},
+ {k:"IT",url:"IT/index.html",nome:"Início (italiano)"},
+ {k:"videos",url:"videos.html",nome:"Página de vídeos"},
+ {k:"galeria",url:"galeria.html",nome:"Galeria de fotos"},
+ {k:"agenda",url:"agenda.html",nome:"Agenda"},
+ {k:"localizacao",url:"localizacao.html",nome:"Localização"}
+];
+var ORIG_MUS=[["At Last","at-last"],["Julia e Vitor","julia-vitor"],["Cannon e Tu És","cannon"],["Careless Whisper","careless"],["Every Breath You Take","every-breath"],["Feeling Good","feeling-good"],["Isn't She Lovely","isnt-she"],["Just the Two of Us","just-the-two"],["Marcha e She","marcha-she"],["Tu és digno de tudo","digno"],["You Gotta Be","gotta-be"],["You Raise Me Up","raise-me-up"],["Never Enough","never-enough"],["Turning Page","turning-page"]];
+var ORIG_C={wa:"5519981230309",waTxt:"(19) 98123-0309",mail:"artliveoficial@gmail.com",ig:"oandersonmusico"};
+var MAXFOTO=450*1024, MAXVID=9*1024*1024, MAXAUD=6*1024*1024;
+
+var $=function(s,r){return (r||document).querySelector(s)};
+var $a=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function show(el,on){el.classList.toggle("hid",!on)}
+var tT=0;
+function toast(t,bad){var e=$("#toast");e.textContent=t;e.className="toast"+(bad?" bad":"");clearTimeout(tT);tT=setTimeout(function(){e.classList.add("hid")},bad?6000:2600)}
+
+/* ---------- autenticação ---------- */
+var S=null;
+var ERR={EMAIL_EXISTS:"Este e-mail já tem cadastro. Use a aba Entrar (ou Esqueci a senha).",INVALID_LOGIN_CREDENTIALS:"E-mail ou senha incorretos.",INVALID_PASSWORD:"E-mail ou senha incorretos.",EMAIL_NOT_FOUND:"Não encontramos esse e-mail. Se for o primeiro acesso, use a aba Primeiro acesso.",WEAK_PASSWORD:"A senha precisa ter pelo menos 6 caracteres.",INVALID_EMAIL:"Esse e-mail não parece certo.",MISSING_PASSWORD:"Digite a senha.",USER_DISABLED:"Este acesso foi desativado.",TOO_MANY_ATTEMPTS_TRY_LATER:"Muitas tentativas. Espere alguns minutos e tente de novo.",OPERATION_NOT_ALLOWED:"O acesso por e-mail e senha não está ativado.",INVALID_ID_TOKEN:"Sua sessão acabou. Entre de novo.",TOKEN_EXPIRED:"Sua sessão acabou. Entre de novo.",CREDENTIAL_TOO_OLD_LOGIN_AGAIN:"Sua sessão acabou. Entre de novo."};
+function errMsg(e){var m=(e&&e.code)||(e&&e.message)||"";m=String(m).split(" ")[0].replace(/[:.]/g,"");if(ERR[m])return ERR[m];if(/Failed to fetch|NetworkError|Load failed/i.test(String(e&&e.message)))return "Sem conexão com a internet. Tente de novo.";return "Não deu certo. "+(e&&e.message&&!/^[A-Z_]+$/.test(e.message)?e.message:"Tente de novo.")}
+function api(ep,body){return fetch(AUTH+ep+"?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok||j.error){var er=new Error((j.error&&j.error.message)||"erro");er.code=(j.error&&j.error.message)||"";throw er}return j})})}
+function saveSess(){try{localStorage.setItem("alp_s",JSON.stringify({r:S.refresh,e:S.email}))}catch(_){}}
+function setTok(j){S.id=j.idToken||j.id_token;S.refresh=j.refreshToken||j.refresh_token||S.refresh;S.exp=Date.now()+(parseInt(j.expiresIn||j.expires_in||"3600",10)-60)*1000;saveSess()}
+function refreshTok(){return fetch("https://securetoken.googleapis.com/v1/token?key="+KEY,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(S.refresh)}).then(function(r){return r.json().then(function(j){if(!r.ok||j.error){var er=new Error("sessão");er.code=(j.error&&j.error.message)||"TOKEN_EXPIRED";throw er}setTok(j)})})}
+function tok(){if(!S)return Promise.reject(new Error("Entre de novo."));if(Date.now()<S.exp)return Promise.resolve(S.id);return refreshTok().then(function(){return S.id})}
+function db(path,method,body){return tok().then(function(t){return fetch(DB+"/"+path+".json?auth="+encodeURIComponent(t),{method:method||"GET",headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)})}).then(function(r){if(r.status===401||r.status===403)throw new Error("Sem permissão para salvar. Entre de novo.");if(!r.ok)throw new Error("O servidor não aceitou ("+r.status+").");return r.json()})}
+
+var mode="in";
+function setMode(m){mode=m;$a(".sw button").forEach(function(b){b.classList.toggle("on",b.dataset.m===m)});show($("#gPass"),m!=="rs");show($("#gPass2"),m==="up");show($("#hUp"),m==="up");show($("#hRs"),m==="rs");$("#lGo").textContent=m==="in"?"Entrar":m==="up"?"Criar minha senha":"Enviar link";$("#lPass").autocomplete=m==="in"?"current-password":"new-password";$("#lMsg").innerHTML=""}
+function lmsg(t,k){$("#lMsg").innerHTML=t?'<div class="msg '+k+'">'+t+'</div>':""}
+function enterApp(email){return db("owner").then(function(o){
+  if(o===null||o===undefined){return db("owner","PUT",email).then(function(){return true})}
+  if(String(o).toLowerCase()!==email.toLowerCase())throw new Error("Este painel já pertence a outro e-mail.");
+  return true})}
+function afterSignIn(j,email){
+  S={id:j.idToken,refresh:j.refreshToken,exp:0,email:email};setTok(j);
+  return api("lookup",{idToken:S.id}).then(function(u){
+    var ok=u.users&&u.users[0]&&u.users[0].emailVerified;
+    if(!ok){return api("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:S.id}).then(function(){S=null;try{localStorage.removeItem("alp_s")}catch(_){}
+      lmsg("Falta confirmar o e-mail. Enviamos um link para <b>"+esc(email)+"</b>. Abra o e-mail (olhe também o spam), clique no link e depois volte aqui e entre.","info");return false})}
+    return j.refreshToken&&refreshTok().then(function(){return enterApp(email)}).then(function(){startApp();return true})})}
+$("#fLogin").addEventListener("submit",function(ev){ev.preventDefault();
+  var email=$("#lEmail").value.trim(),p=$("#lPass").value,p2=$("#lPass2").value,b=$("#lGo");
+  if(!email){lmsg("Digite o seu e-mail.","bad");return}
+  b.disabled=true;lmsg("");var old=b.textContent;b.innerHTML='<span class="sp"></span>Aguarde';
+  var done=function(){b.disabled=false;b.textContent=old};
+  if(mode==="rs"){api("sendOobCode",{requestType:"PASSWORD_RESET",email:email}).then(function(){lmsg("Pronto. Se esse e-mail tem cadastro, o link chegou na caixa de entrada (olhe também o spam).","ok");done()}).catch(function(e){lmsg(errMsg(e),"bad");done()});return}
+  if(!p){lmsg("Digite a senha.","bad");done();return}
+  if(mode==="up"){
+    if(p.length<6){lmsg("A senha precisa ter pelo menos 6 caracteres.","bad");done();return}
+    if(p!==p2){lmsg("As duas senhas não são iguais.","bad");done();return}
+    api("signUp",{email:email,password:p,returnSecureToken:true}).then(function(j){return api("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken})}).then(function(){lmsg("Quase lá. Enviamos um e-mail para <b>"+esc(email)+"</b>. Clique no link dele (olhe também o spam) e depois volte aqui, abra a aba Entrar e use o e-mail e a senha que você criou.","ok");done()}).catch(function(e){lmsg(errMsg(e),"bad");done()});return}
+  api("signInWithPassword",{email:email,password:p,returnSecureToken:true}).then(function(j){return afterSignIn(j,j.email||email)}).then(function(){done()}).catch(function(e){S=null;lmsg(errMsg(e),"bad");done()})});
+$a(".sw button").forEach(function(b){b.addEventListener("click",function(){setMode(b.dataset.m)})});
+
+/* ---------- aplicativo ---------- */
+var SITE={},DOCS={},tab="txt",pageSel={txt:"BR",fot:"galeria",vid:"videos"},MEDIAURL={};
+function startApp(){show($("#vLogin"),false);show($("#vApp"),true);$("#who").textContent=S.email;
+  $("#pane").innerHTML='<p><span class="sp"></span>Carregando…</p>';
+  db("site").then(function(d){SITE=d||{};openTab(tab)}).catch(function(e){$("#pane").innerHTML='<div class="msg bad">'+esc(e.message)+'</div>'})}
+function logout(){S=null;try{localStorage.removeItem("alp_s")}catch(_){}show($("#vApp"),false);show($("#vLogin"),true);setMode("in")}
+$("#bOut").addEventListener("click",logout);
+$a("#tabs button").forEach(function(b){b.addEventListener("click",function(){openTab(b.dataset.t)})});
+function openTab(t){tab=t;$a("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
+  ({txt:tTextos,fot:tFotos,vid:tVideos,mus:tMusicas,con:tContatos,doc:tDocs})[t]()}
+function pageSite(pg){return SITE[pg.k]||{}}
+function keysFor(pg){return [pg.k].concat(pg.also||[])}
+function loadDoc(pg){if(DOCS[pg.k])return Promise.resolve(DOCS[pg.k]);return fetch(pg.url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("Não consegui abrir a página "+pg.nome+".");return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,"text/html");DOCS[pg.k]=d;return d})}
+function pageSelect(kind,cb){var s='<div><label>Página</label><select id="pgSel">'+PAGES.map(function(p){return '<option value="'+p.k+'"'+(p.k===pageSel[kind]?" selected":"")+'>'+esc(p.nome)+'</option>'}).join("")+'</select></div>';return s}
+function pgOf(k){return PAGES.filter(function(p){return p.k===k})[0]}
+function writeBoth(pg,sub,n,val){return Promise.all(keysFor(pg).map(function(k){var p="site/"+k+"/"+sub+"/"+n;return val===null?db(p,"DELETE"):db(p,"PUT",val)})).then(function(){keysFor(pg).forEach(function(k){SITE[k]=SITE[k]||{};SITE[k][sub]=SITE[k][sub]||{};if(val===null)delete SITE[k][sub][n];else SITE[k][sub][n]=val})})}
+
+/* --- textos --- */
+function htmlToTxt(h){var d=document.createElement("div");d.innerHTML=h;function w(n){var o="";n.childNodes.forEach(function(c){if(c.nodeType===3)o+=c.nodeValue;else if(c.nodeType===1){var t=c.tagName;if(t==="BR")o+="\n";else if(t==="EM"||t==="I")o+="*"+w(c)+"*";else if(t==="STRONG"||t==="B")o+="**"+w(c)+"**";else o+=w(c)}});return o}return w(d).replace(/\s+\n/g,"\n").replace(/^\s+|\s+$/g,"")}
+function txtToHtml(t){var s=esc(t.replace(/^\s+|\s+$/g,"")).replace(/&quot;/g,'"');s=s.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>").replace(/\n/g,"<br>");return s}
+var KIND={H1:"Título",H2:"Título",H3:"Título",H4:"Título",H5:"Título",H6:"Título",P:"Texto",A:"Link",BUTTON:"Botão",LI:"Item",FIGCAPTION:"Legenda",BLOCKQUOTE:"Citação",SMALL:"Texto pequeno",SPAN:"Texto",DIV:"Texto",LABEL:"Rótulo",SUMMARY:"Pergunta",DT:"Texto",DD:"Texto"};
+var SEC={top:"Início",sobre:"Sobre",formatos:"Formatos",ambientes:"Ambientes",contato:"Contato",depoimentos:"Depoimentos",perguntas:"Perguntas"};
+function secOf(el){var p=el.closest("[id]");while(p&&/^(plb|mpn|mpt|mp|ambau|amb|pp)/.test(p.id))p=p.parentElement&&p.parentElement.closest("[id]");return p?(SEC[p.id]||p.id):""}
+function tTextos(){
+  var pg=pgOf(pageSel.txt);var pane=$("#pane");
+  pane.innerHTML='<div class="tools">'+pageSelect("txt")+'<div><label>Procurar</label><input type="search" id="q" placeholder="Digite uma palavra"></div></div><div class="msg info">Escreva do jeito que quer que apareça no site. Para deixar uma palavra em <i>itálico</i>, coloque asteriscos em volta: *assim*. Para negrito, dois: **assim**. Cada idioma é uma página separada. Edite os textos de cada um.</div><div id="lst"><p><span class="sp"></span>Carregando…</p></div><div class="fl"><button class="btn" id="svT" type="button">Salvar alterações</button></div>';
+  $("#pgSel").addEventListener("change",function(){pageSel.txt=this.value;tTextos()});
+  loadDoc(pg).then(function(d){
+    var T=pageSite(pg).t||{},H=pageSite(pg).h||{},els=$a("[data-ek]",d),out="";
+    els.forEach(function(e){var n=e.getAttribute("data-ek"),orig=htmlToTxt(e.innerHTML),cur=T[n]!=null?htmlToTxt(T[n]):orig;
+      out+='<div class="item" data-n="'+n+'" data-o="'+esc(orig)+'" data-s="'+esc(cur)+'"><div class="meta"><span><b>'+(KIND[e.tagName]||"Texto")+'</b>'+(secOf(e)?' · '+esc(secOf(e)):'')+'</span><span>'+(T[n]!=null?'<span class="edited">alterado</span> ':'')+'<label class="chk"><input type="checkbox" class="hd"'+(H[n]?" checked":"")+'> Ocultar</label></span></div><textarea rows="'+Math.min(8,Math.max(1,Math.ceil((cur.length||1)/60)+(cur.split("\n").length-1)))+'">'+esc(cur)+'</textarea>'+(T[n]!=null?'<div style="margin-top:8px"><button type="button" class="btn ghost sm rst">Voltar ao original</button></div>':'')+'</div>'});
+    $("#lst").innerHTML=out||'<p>Esta página não tem textos para editar.</p>';
+    $a(".rst",$("#lst")).forEach(function(b){b.addEventListener("click",function(){var it=b.closest(".item");it.querySelector("textarea").value=it.dataset.o;toast("Texto original de volta. Toque em Salvar alterações.")})});
+    $("#q").addEventListener("input",function(){var q=this.value.toLowerCase();$a(".item",$("#lst")).forEach(function(it){it.classList.toggle("hid",q&&it.querySelector("textarea").value.toLowerCase().indexOf(q)<0)})});
+    $("#svT").addEventListener("click",function(){saveTextos(pg)})}).catch(function(e){$("#lst").innerHTML='<div class="msg bad">'+esc(e.message)+'</div>'})}
+function saveTextos(pg){var b=$("#svT");b.disabled=true;var ops=[];
+  $a(".item",$("#lst")).forEach(function(it){var n=it.dataset.n,ta=it.querySelector("textarea"),hd=it.querySelector(".hd").checked,orig=it.dataset.o,v=ta.value;
+    var T=pageSite(pg).t||{},H=pageSite(pg).h||{};
+    var hadT=T[n]!=null;
+    if(v.replace(/\s+$/,"")!==orig){var h=txtToHtml(v);if(!hadT||T[n]!==h)ops.push(["t",n,h])}else if(hadT){ops.push(["t",n,null])}
+    if(hd&&!H[n])ops.push(["h",n,true]);else if(!hd&&H[n])ops.push(["h",n,null])});
+  if(!ops.length){toast("Nada para salvar.");b.disabled=false;return}
+  var i=0;(function next(){if(i>=ops.length){toast("Salvo. As mudanças já estão no site.");b.disabled=false;tTextos();return}var o=ops[i++];writeBoth(pg,o[0],o[1],o[2]).then(next).catch(function(e){toast(e.message,true);b.disabled=false})})()}
+
+/* --- imagem, vídeo, áudio: envio --- */
+function rid(){return "m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function readDataUrl(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(new Error("Não consegui ler o arquivo."))};r.readAsDataURL(b)})}
+function toBlob(c,t,q){return new Promise(function(res){c.toBlob(res,t,q)})}
+function loadImg(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){URL.revokeObjectURL(u);res(i)};i.onerror=function(){URL.revokeObjectURL(u);rej(new Error("Esse arquivo não é uma foto que eu consiga abrir. Use JPG ou PNG."))};i.src=u})}
+function prepFoto(file){return loadImg(file).then(function(im){var mx=1600,w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,mx/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
+  var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+  var q=.86;function step(){return toBlob(c,"image/jpeg",q).then(function(b){if(!b)throw new Error("Não consegui preparar a foto.");if(b.size<=MAXFOTO||q<=.4)return b;q-=.08;return step()})}return step()}).then(readDataUrl)}
+function uploadMedia(id,dataUrl){return db("media/"+id,"PUT",dataUrl)}
+function mediaUrl(id){if(MEDIAURL[id])return MEDIAURL[id];return MEDIAURL[id]=db("media/"+id).then(function(v){if(!v)return "";var m=/^data:([^;]+);base64,(.*)$/.exec(v);if(!m)return v;var b=atob(m[2]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m[1]}))})}
+function pickFile(accept,cb){var i=document.createElement("input");i.type="file";i.accept=accept;i.style.display="none";document.body.appendChild(i);i.addEventListener("change",function(){var f=i.files&&i.files[0];document.body.removeChild(i);if(f)cb(f)});i.click()}
+function abs(pg,u){try{return new URL(u,location.origin+"/"+pg.url).href}catch(_){return u}}
+
+function mediaTab(kind,isVideo){
+  var pg=pgOf(pageSel[kind]),pane=$("#pane");
+  pane.innerHTML='<div class="tools">'+pageSelect(kind)+'</div><div class="msg info">'+(isVideo?'Para trocar um vídeo, toque em <b>Trocar vídeo</b> e escolha o arquivo. O limite é de 9 MB por vídeo. Se o seu for maior, reduza o tamanho antes (um compressor de vídeo resolve) e envie de novo.':'Toque em <b>Trocar foto</b> e escolha a nova imagem. Ela é ajustada sozinha para carregar rápido no site. Em <b>Ocultar</b>, a foto some da página.')+'</div><div id="lst" class="grid"><p><span class="sp"></span>Carregando…</p></div>';
+  $("#pgSel").addEventListener("change",function(){pageSel[kind]=this.value;mediaTab(kind,isVideo)});
+  loadDoc(pg).then(function(d){
+    var I=pageSite(pg).i||{},H=pageSite(pg).h||{},els=$a("[data-ik]",d).filter(function(e){var v=e.tagName==="VIDEO"||e.tagName==="BUTTON";return isVideo?v:e.tagName==="IMG"});
+    var out="";
+    els.forEach(function(e,idx){var n=e.getAttribute("data-ik"),over=I[n],bg="",lab="";
+      if(!isVideo){bg=abs(pg,e.getAttribute("src")||"")}
+      else{var p=e.getAttribute("poster");if(p)bg=abs(pg,p);lab=(e.getAttribute("aria-label")||e.getAttribute("data-v")||e.querySelector("source")&&e.querySelector("source").getAttribute("src")||"vídeo").replace(/^Assistir\s*/,"")}
+      out+='<div class="ph" data-n="'+n+'"><div class="im'+(isVideo&&!bg?" vd":"")+'"'+(bg&&!over?' style="background-image:url(\''+esc(bg)+'\')"':'')+' data-bg="'+esc(bg)+'">'+(isVideo&&!bg?esc(lab):"")+(over?'<span>'+(isVideo?"vídeo trocado":"foto trocada")+'</span>':"")+'</div><div class="bd">'+(isVideo&&bg?'<div class="hint" style="margin:0">'+esc(lab)+'</div>':"")+'<button type="button" class="btn sm up">'+(isVideo?"Trocar vídeo":"Trocar foto")+'</button><label class="chk"><input type="checkbox" class="hd"'+(H[n]?" checked":"")+'> Ocultar</label>'+(over?'<button type="button" class="btn ghost sm rs">Voltar ao original</button>':"")+'</div></div>'});
+    $("#lst").innerHTML=out||'<p style="grid-column:1/-1">'+(isVideo?"Esta página não tem vídeos.":"Esta página não tem fotos para trocar.")+'</p>';
+    $a(".ph",$("#lst")).forEach(function(card){var n=card.dataset.n,over=I[n],im=card.querySelector(".im");
+      if(over){mediaUrl(over).then(function(u){if(u&&!isVideo)im.style.backgroundImage="url('"+u+"')";else if(u&&isVideo&&im.dataset.bg)im.style.backgroundImage="url('"+im.dataset.bg+"')"}).catch(function(){})}
+      card.querySelector(".up").addEventListener("click",function(){
+        pickFile(isVideo?"video/mp4,video/webm,video/quicktime,video/*":"image/*",function(f){doUpload(pg,n,f,isVideo,card)})});
+      card.querySelector(".hd").addEventListener("change",function(){var on=this.checked,c=this;writeBoth(pg,"h",n,on?true:null).then(function(){toast(on?"Ocultado no site.":"De volta ao site.")}).catch(function(e){c.checked=!on;toast(e.message,true)})});
+      var rs=card.querySelector(".rs");if(rs)rs.addEventListener("click",function(){writeBoth(pg,"i",n,null).then(function(){toast("Original de volta.");mediaTab(kind,isVideo)}).catch(function(e){toast(e.message,true)})})})
+  }).catch(function(e){$("#lst").innerHTML='<div class="msg bad" style="grid-column:1/-1">'+esc(e.message)+'</div>'})}
+function doUpload(pg,n,f,isVideo,card){
+  var btn=card.querySelector(".up"),old=btn.textContent,prev=(pageSite(pg).i||{})[n];
+  if(isVideo&&f.size>MAXVID){toast("Esse vídeo tem "+(f.size/1048576).toFixed(1).replace(".",",")+" MB e o limite é 9 MB. Reduza o tamanho e envie de novo.",true);return}
+  if(!isVideo&&!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic)$/i.test(f.name)){toast("Escolha uma foto (JPG ou PNG).",true);return}
+  btn.disabled=true;btn.innerHTML='<span class="sp"></span>Enviando';
+  var id=rid();
+  (isVideo?readDataUrl(f):prepFoto(f)).then(function(du){return uploadMedia(id,du)}).then(function(){return writeBoth(pg,"i",n,id)}).then(function(){
+    if(prev)db("media/"+prev,"DELETE").catch(function(){});
+    toast("Enviado. Já está no site.");mediaTab(isVideo?"vid":"fot",isVideo)}).catch(function(e){btn.disabled=false;btn.textContent=old;db("media/"+id,"DELETE").catch(function(){});toast(e.message||"Não consegui enviar.",true)})}
+function tFotos(){mediaTab("fot",false)}
+function tVideos(){mediaTab("vid",true)}
+
+/* --- músicas --- */
+var MUS=null;
+function musFromSite(){var m=(SITE.g&&SITE.g.m)||null,l=[];
+  if(m&&m.length){m.forEach(function(x){l.push({name:x[0],file:x[1],on:true})});ORIG_MUS.forEach(function(o){if(!l.some(function(x){return x.file===o[1]}))l.push({name:o[0],file:o[1],on:false})})}
+  else ORIG_MUS.forEach(function(o){l.push({name:o[0],file:o[1],on:true})});return l}
+function tMusicas(){MUS=musFromSite();drawMus()}
+function drawMus(){var pane=$("#pane");
+  pane.innerHTML='<div class="msg info">Aqui você muda o nome, a ordem e quais músicas tocam no player do site. Desmarque <b>Tocar</b> para tirar uma música da lista. Para colocar uma música nova, toque em <b>Adicionar música</b> (arquivo MP3 de até 6 MB).</div><div id="mlist"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" id="mAdd" type="button">Adicionar música</button><button class="btn ghost" id="mRs" type="button">Voltar ao original</button></div><div class="fl"><button class="btn" id="mSv" type="button">Salvar alterações</button></div>';
+  var L=$("#mlist");L.innerHTML=MUS.map(function(t,i){return '<div class="trk'+(t.on?"":" off")+'" data-i="'+i+'"><div class="ar"><button type="button" class="u" aria-label="Subir">▲</button><button type="button" class="d" aria-label="Descer">▼</button></div><input type="text" class="nm" value="'+esc(t.name)+'" maxlength="80"><div class="ac"><label class="chk"><input type="checkbox" class="on"'+(t.on?" checked":"")+'> Tocar</label><button type="button" class="btn ghost sm ch">Trocar áudio</button>'+(t.file.indexOf("m:")===0?'<button type="button" class="btn ghost sm rm">Apagar</button>':"")+'</div></div>'}).join("");
+  $a(".trk",L).forEach(function(r){var i=+r.dataset.i;
+    r.querySelector(".nm").addEventListener("input",function(){MUS[i].name=this.value});
+    r.querySelector(".on").addEventListener("change",function(){MUS[i].on=this.checked;r.classList.toggle("off",!this.checked)});
+    r.querySelector(".u").addEventListener("click",function(){if(i>0){var t=MUS[i];MUS[i]=MUS[i-1];MUS[i-1]=t;drawMus()}});
+    r.querySelector(".d").addEventListener("click",function(){if(i<MUS.length-1){var t=MUS[i];MUS[i]=MUS[i+1];MUS[i+1]=t;drawMus()}});
+    r.querySelector(".ch").addEventListener("click",function(){pickFile("audio/mpeg,audio/mp3,audio/*",function(f){audioUp(f,function(id){MUS[i].file="m:"+id;MUS[i].fresh=true;drawMus();toast("Áudio carregado. Toque em Salvar alterações.")})})});
+    var rm=r.querySelector(".rm");if(rm)rm.addEventListener("click",function(){MUS.splice(i,1);drawMus()})});
+  $("#mAdd").addEventListener("click",function(){pickFile("audio/mpeg,audio/mp3,audio/*",function(f){audioUp(f,function(id){MUS.push({name:f.name.replace(/\.[^.]+$/,"").slice(0,80),file:"m:"+id,on:true});drawMus();toast("Música adicionada. Toque em Salvar alterações.")})})});
+  $("#mRs").addEventListener("click",function(){if(!confirm("Voltar a lista de músicas ao original?"))return;db("site/g/m","DELETE").then(function(){if(SITE.g)delete SITE.g.m;toast("Lista original de volta.");tMusicas()}).catch(function(e){toast(e.message,true)})});
+  $("#mSv").addEventListener("click",saveMus)}
+function audioUp(f,cb){if(f.size>MAXAUD){toast("Esse áudio tem "+(f.size/1048576).toFixed(1).replace(".",",")+" MB e o limite é 6 MB.",true);return}
+  if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav)$/i.test(f.name)){toast("Escolha um arquivo de áudio (MP3).",true);return}
+  toast("Enviando o áudio…");var id=rid();readDataUrl(f).then(function(du){return uploadMedia(id,du)}).then(function(){cb(id)}).catch(function(e){toast(e.message,true)})}
+function saveMus(){var vis=MUS.filter(function(t){return t.on});if(!vis.length){toast("Deixe pelo menos uma música marcada em Tocar.",true);return}
+  var list=vis.map(function(t){return [t.name.trim()||"Música",t.file]});var b=$("#mSv");b.disabled=true;
+  db("site/g/m","PUT",list).then(function(){SITE.g=SITE.g||{};SITE.g.m=list;toast("Salvo. O player já está atualizado.");b.disabled=false}).catch(function(e){toast(e.message,true);b.disabled=false})}
+
+/* --- contatos --- */
+function curContacts(){var R=(SITE.g&&SITE.g.r)||[],c={wa:ORIG_C.wa,waTxt:ORIG_C.waTxt,mail:ORIG_C.mail,ig:ORIG_C.ig};
+  R.forEach(function(p){if(p[0]==="wa.me/"+ORIG_C.wa)c.wa=p[1].replace("wa.me/","");if(p[0]===ORIG_C.waTxt)c.waTxt=p[1];if(p[0]==="mailto:"+ORIG_C.mail)c.mail=p[1].replace("mailto:","");if(p[0]==="instagram.com/"+ORIG_C.ig)c.ig=p[1].replace("instagram.com/","")});return c}
+function fmtFone(d){var n=d.replace(/^55/,"");if(n.length===11)return "("+n.slice(0,2)+") "+n.slice(2,7)+"-"+n.slice(7);if(n.length===10)return "("+n.slice(0,2)+") "+n.slice(2,6)+"-"+n.slice(6);return d}
+function tContatos(){var c=curContacts();
+  $("#pane").innerHTML='<div class="msg info">Esses dados aparecem em todo o site: botões de WhatsApp, e-mail e Instagram, e também no rodapé das propostas e contratos.</div><div class="card"><div class="row"><div><label for="cWa">WhatsApp (com DDD)</label><input id="cWa" type="text" inputmode="tel" value="'+esc(c.waTxt)+'"><p class="hint">Exemplo: (19) 98123-0309</p></div><div><label for="cMail">E-mail</label><input id="cMail" type="email" value="'+esc(c.mail)+'"></div><div><label for="cIg">Instagram (só o nome de usuário)</label><input id="cIg" type="text" value="'+esc(c.ig)+'"><p class="hint">Exemplo: oandersonmusico</p></div><div id="cMsg"></div></div></div><div class="fl"><button class="btn" id="cSv" type="button">Salvar alterações</button></div>';
+  $("#cSv").addEventListener("click",function(){
+    var d=$("#cWa").value.replace(/\D/g,""),mail=$("#cMail").value.trim(),ig=$("#cIg").value.trim().replace(/^@/,"").replace(/^https?:\/\/(www\.)?instagram\.com\//,"").replace(/\/.*$/,"");
+    if(d.length<10||d.length>13){toast("O WhatsApp precisa ter o DDD e o número.",true);return}
+    if(d.length<=11)d="55"+d;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){toast("Esse e-mail não parece certo.",true);return}
+    if(!/^[A-Za-z0-9._]+$/.test(ig)){toast("O Instagram deve ter só letras, números, ponto e sublinhado.",true);return}
+    var R=[];
+    if(d!==ORIG_C.wa){R.push(["wa.me/"+ORIG_C.wa,"wa.me/"+d]);R.push([ORIG_C.waTxt,fmtFone(d)])}
+    if(mail!==ORIG_C.mail){R.push(["mailto:"+ORIG_C.mail,"mailto:"+mail]);R.push([ORIG_C.mail,mail])}
+    if(ig!==ORIG_C.ig){R.push(["instagram.com/"+ORIG_C.ig,"instagram.com/"+ig]);R.push([ORIG_C.ig,ig])}
+    var b=this;b.disabled=true;(R.length?db("site/g/r","PUT",R):db("site/g/r","DELETE")).then(function(){SITE.g=SITE.g||{};if(R.length)SITE.g.r=R;else delete SITE.g.r;toast("Salvo. Os contatos já estão no site.");b.disabled=false;tContatos()}).catch(function(e){toast(e.message,true);b.disabled=false})})}
+
+/* --- proposta e contrato (papel timbrado) --- */
+var PW=794,PH=1123,SC=2,SB=150,MX0=SB+60,MX1=PW-60,MW=MX1-MX0,IMGS={};
+function loadI(src){if(IMGS[src])return IMGS[src];return IMGS[src]=new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){rej(new Error("Não carreguei a imagem "+src))};i.src=src})}
+function spaced(x,t,xx,y,sp,al){var w=0,i,ws=[];for(i=0;i<t.length;i++){ws[i]=x.measureText(t[i]).width;w+=ws[i]}w+=sp*(t.length-1);var s=al==="c"?xx-w/2:al==="r"?xx-w:xx;x.textAlign="left";for(i=0;i<t.length;i++){x.fillText(t[i],s,y);s+=ws[i]+sp}return w}
+function wrapText(x,txt,maxW){var out=[];String(txt).replace(/\r/g,"").split("\n").forEach(function(p){if(!p.trim()){out.push("");return}var words=p.split(/\s+/).filter(Boolean),line="";words.forEach(function(w){var t=line?line+" "+w:w;if(x.measureText(t).width<=maxW){line=t;return}if(line)out.push(line);if(x.measureText(w).width>maxW){var seg="";w.split("").forEach(function(ch){if(x.measureText(seg+ch).width>maxW){out.push(seg);seg=ch}else seg+=ch});line=seg}else line=w});if(line)out.push(line)});return out}
+function strip(){return Promise.all([loadI("marble.jpg"),loadI("a-grande.png")]).then(function(a){var c=document.createElement("canvas");c.width=SB*SC;c.height=PH*SC;var x=c.getContext("2d");x.scale(SC,SC);
+  var sc=PH/a[0].naturalHeight,sw=SB/sc,sx=(a[0].naturalWidth-sw)/2;x.drawImage(a[0],sx,0,sw,a[0].naturalHeight,0,0,SB,PH);
+  x.fillStyle="rgba(0,0,0,.4)";x.fillRect(0,0,SB,PH);
+  var g=x.createLinearGradient(0,0,0,PH);g.addColorStop(0,"#fff1cf");g.addColorStop(.25,"#e2b87a");g.addColorStop(.5,"#b08550");g.addColorStop(.75,"#e2b87a");g.addColorStop(1,"#fff1cf");x.fillStyle=g;x.fillRect(SB-2,0,2,PH);
+  var aw=104,ah=aw*a[1].naturalHeight/a[1].naturalWidth;x.drawImage(a[1],(SB-aw)/2,44,aw,ah);
+  x.save();x.translate(SB/2+14,PH/2);x.rotate(-Math.PI/2);x.font="400 40px 'Playfair Display',serif";x.textBaseline="alphabetic";
+  var T="ARTLIVE",sp=40*.42,w=0,i;for(i=0;i<T.length;i++)w+=x.measureText(T[i]).width;w+=sp*(T.length-1);
+  var gt=x.createLinearGradient(-w/2,0,w/2,0);gt.addColorStop(0,"#fff1cf");gt.addColorStop(.5,"#e2b87a");gt.addColorStop(1,"#b08550");x.fillStyle=gt;spaced(x,T,0,0,sp,"c");x.restore();return c})}
+function fontsReady(){var f=["400 40px 'Playfair Display'","italic 400 44px 'Playfair Display'","300 14px Inter","400 12px Inter"];return Promise.all(f.map(function(s){return document.fonts.load(s)})).then(function(){return document.fonts.ready})}
+function dataBR(v){if(!v)return "";var p=v.split("-");if(p.length!==3)return v;var m=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];return parseInt(p[2],10)+" de "+m[parseInt(p[1],10)-1]+" de "+p[0]}
+function renderDoc(d){var ct=curContacts();return Promise.all([strip(),fontsReady()]).then(function(r){var st=r[0],pages=[];
+  var tmp=document.createElement("canvas").getContext("2d");tmp.font="300 14.5px Inter,sans-serif";
+  var LH=26.7,lines=wrapText(tmp,d.texto||"",MW);
+  function newPage(){var c=document.createElement("canvas");c.width=PW*SC;c.height=PH*SC;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(st,0,0);x.save();x.scale(SC,SC);
+    x.strokeStyle="rgba(176,133,80,.45)";x.lineWidth=1;x.beginPath();x.moveTo(MX0,PH-96);x.lineTo(MX1,PH-96);x.stroke();
+    x.font="300 11.5px Inter,sans-serif";x.fillStyle="#6d6a5c";x.textBaseline="alphabetic";var fy=PH-66;spaced(x,ct.waTxt,MX0,fy,.6,"l");spaced(x,ct.mail,(MX0+MX1)/2,fy,.6,"c");spaced(x,"@"+ct.ig,MX1,fy,.6,"r");
+    pages.push({c:c,x:x});return pages[pages.length-1]}
+  var p=newPage(),x=p.x,y;
+  /* cabeçalho */
+  x.textBaseline="alphabetic";x.font="400 46px 'Playfair Display',serif";var title=(d.tipo||"Proposta").toUpperCase(),sp=46*.34,tw=0,i;for(i=0;i<title.length;i++)tw+=x.measureText(title[i]).width;tw+=sp*(title.length-1);var cx=(MX0+MX1)/2;
+  var gg=x.createLinearGradient(cx-tw/2,0,cx+tw/2,0);gg.addColorStop(0,"#d9b57c");gg.addColorStop(.5,"#b08550");gg.addColorStop(1,"#8a6838");x.fillStyle=gg;spaced(x,title,cx,128,sp,"c");
+  y=210;var nome=(d.nome||"").trim();
+  if(nome){var fs=44;x.font="italic 400 "+fs+"px 'Playfair Display',serif";while(x.measureText(nome).width>MW&&fs>28){fs-=2;x.font="italic 400 "+fs+"px 'Playfair Display',serif"}
+    var nl=x.measureText(nome).width>MW?wrapText(x,nome,MW):[nome];x.fillStyle="#23241e";x.textAlign="center";nl.forEach(function(l){x.fillText(l,cx,y);y+=fs*1.25});y+=4}
+  x.font="400 12px Inter,sans-serif";x.fillStyle="#8a6838";
+  if(d.evento){spaced(x,d.evento.toUpperCase(),cx,y+10,3.6,"c");y+=34}
+  if(d.data){spaced(x,dataBR(d.data).toUpperCase(),cx,y+10,3.6,"c");y+=34}
+  y=Math.max(y+40,340);var top2=96,bot=PH-122,cur=y;
+  x.font="300 14.5px Inter,sans-serif";x.fillStyle="#2e2f28";
+  lines.forEach(function(l){if(cur+LH>bot){p=newPage();x=p.x;x.font="300 14.5px Inter,sans-serif";x.fillStyle="#2e2f28";x.textBaseline="alphabetic";cur=top2}if(l){x.textAlign="left";x.fillText(l,MX0,cur+LH*.72)}cur+=LH});
+  pages.forEach(function(q){q.x.restore()});return pages.map(function(q){return q.c})})}
+function tDocs(){
+  $("#pane").innerHTML='<div class="msg info">Preencha os dados e escreva o texto. A folha aparece embaixo, no papel timbrado da Artlive, e você baixa em PDF. Proposta e contrato usam a mesma folha, só muda o título.</div><div class="card"><div class="row two"><div><label for="dTipo">Documento</label><select id="dTipo"><option>Proposta</option><option>Contrato</option></select></div><div><label for="dNome">Nome (pessoa ou empresa)</label><input id="dNome" type="text" placeholder="Ex.: Mariana e Rafael" maxlength="120"></div><div><label for="dEv">Tipo de evento</label><input id="dEv" type="text" placeholder="Ex.: Casamento" maxlength="80"></div><div><label for="dData">Data do evento</label><input id="dData" type="date"></div></div><div style="margin-top:12px"><label for="dTxt">Texto</label><textarea id="dTxt" rows="9" placeholder="Escreva ou cole aqui a proposta ou o contrato."></textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="dPdf" type="button">Baixar PDF</button></div><div id="dMsg"></div></div><div class="pv" id="pv"></div>';
+  var tm=0;function get(){return {tipo:$("#dTipo").value,nome:$("#dNome").value,evento:$("#dEv").value,data:$("#dData").value,texto:$("#dTxt").value}}
+  function draw(){clearTimeout(tm);tm=setTimeout(function(){renderDoc(get()).then(function(cs){var pv=$("#pv");if(!pv)return;pv.innerHTML="";cs.forEach(function(c){c.setAttribute("role","img");pv.appendChild(c)})}).catch(function(e){toast(e.message,true)})},250)}
+  ["dTipo","dNome","dEv","dData","dTxt"].forEach(function(i){$("#"+i).addEventListener("input",draw);$("#"+i).addEventListener("change",draw)});
+  $("#dPdf").addEventListener("click",function(){var b=this,d=get();b.disabled=true;var old=b.textContent;b.innerHTML='<span class="sp"></span>Gerando';
+    renderDoc(d).then(function(cs){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error("Não consegui carregar o gerador de PDF. Atualize a página.");
+      var pdf=new J({unit:"mm",format:"a4",compress:true});cs.forEach(function(c,i){if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297,undefined,"FAST")});
+      var nome=(d.tipo+(d.nome?" "+d.nome:"")+" Artlive").replace(/[^\w\u00C0-\u017F ]+/g,"").trim().replace(/\s+/g,"-")+".pdf",blob=pdf.output("blob");
+      var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+      if(ios){var u=URL.createObjectURL(blob);var w=window.open(u,"_blank");if(!w){location.href=u}toast("PDF aberto. Use o botão de compartilhar para salvar.");return}
+      var u2=URL.createObjectURL(blob),a=document.createElement("a");a.href=u2;a.download=nome;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u2)},60000);toast("PDF baixado.")}).then(function(){b.disabled=false;b.textContent=old}).catch(function(e){b.disabled=false;b.textContent=old;toast(e.message||"Não consegui gerar o PDF.",true)})});
+  draw()}
+
+/* ---------- início ---------- */
+setMode("in");
+var sv=null;try{sv=JSON.parse(localStorage.getItem("alp_s")||"null")}catch(_){}
+if(sv&&sv.r){S={id:"",refresh:sv.r,exp:0,email:sv.e||""};show($("#vApp"),true);$("#pane").innerHTML='<p><span class="sp"></span>Entrando…</p>';
+  refreshTok().then(function(){return api("lookup",{idToken:S.id})}).then(function(u){var us=u.users&&u.users[0];if(!us||!us.emailVerified)throw new Error("x");S.email=us.email||S.email;return enterApp(S.email)}).then(startApp).catch(function(){S=null;try{localStorage.removeItem("alp_s")}catch(_){}show($("#vApp"),false);show($("#vLogin"),true)})}
+else show($("#vLogin"),true);
+})();
+</script>
+</body>
+</html>
