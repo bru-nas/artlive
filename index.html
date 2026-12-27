@@ -992,6 +992,9 @@ section#mp .mpt b{font-size:clamp(20px,2.6vw,26px)}
 @media(max-width:700px){#destaque #pl.pl{border-radius:16px!important}}
 
 @media(max-width:899px){.scene.subpg{padding-top:60px!important}.scene.subpg>.wrap.subh{padding-top:28px!important}.scene.subpg>.wrap.subh{margin-top:0!important}}
+
+/* celular: sem blur de fundo (pesa muito) */
+@media(max-width:899px){*,*:before,*:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.glass{background:rgba(32,30,24,.78)!important}.pvc .pp{background:rgba(20,20,15,.6)!important}}
 </style></head><body id="top"><div id="gcv"></div>
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -1015,7 +1018,7 @@ section#mp .mpt b{font-size:clamp(20px,2.6vw,26px)}
  <div class="in featin">
   <div class="sh rv"><h2>A primeira <em>experiência.</em></h2></div>
   <div class="car rv"><div class="pl" id="pl" style="--r:1.7778">
-   <video id="fvid" playsinline preload="auto" poster="video-destaque.jpg"><source src="video-destaque.mp4" type="video/mp4"></video>
+   <video id="fvid" playsinline preload="metadata" poster="video-destaque.jpg"><source src="video-destaque.mp4" type="video/mp4"></video>
    <div class="plv"></div>
    <button class="big" id="pbig" type="button" aria-label="Assistir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
    <button type="button" class="ca pv" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="ca nx" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button>
@@ -1112,7 +1115,7 @@ section#mp .mpt b{font-size:clamp(20px,2.6vw,26px)}
  <div class="in">
   <div class="sh rv"><div class="eb2">Contato</div><h2>Vamos tirar este <em>sonho do papel?</em></h2></div>
   <p class="lead rv">Seu evento merece mais do que um orçamento: merece um projeto à sua altura.</p>
-  <div class="ctas rv"><a class="pill rim" href="https://wa.me/5519981230309" target="_blank" rel="noopener">Agendar reunião</a></div>
+  <div class="ctas rv"><a class="pill rim" href="agenda.html">Agendar reunião</a></div>
  </div>
 </section>
 
