@@ -983,6 +983,10 @@ html:has(#ov.on) #pgs{opacity:0!important}
 @media(max-width:700px){.car .pl{border-radius:16px!important}}
 
 @media(max-width:700px){.gf{grid-template-columns:1fr!important}.gf .gfc{aspect-ratio:16/10!important}.gf .gfc.wd{order:-1}.gf .gfc .nm{font-size:clamp(26px,8vw,36px)}}
+
+.car .pl video,.car .pl .plv,.car .pl .plc{transition:opacity .45s ease}
+.car .pl.sw video,.car .pl.sw .plv,.car .pl.sw .plc{opacity:0!important}
+.car .pl{transition:width .6s cubic-bezier(.2,.8,.2,1)}
 </style></head><body id="top"><div id="gcv"></div>
 <div class="scene">
 <div class="bgp"><i class="ph"></i></div>
@@ -1266,11 +1270,15 @@ const S=[{s:"video-destaque.mp4",p:"video-destaque.jpg",r:1280/720,l:{pt:"Casame
 {s:"video/hero-jardim-dia.mp4",p:"video/hero-jardim-dia.jpg",r:848/480,l:"Artlive"}];
 let k=0;const lb=document.getElementById("plb");
 const lab=x=>typeof x.l==="string"?x.l:(x.l[(document.documentElement.lang||"pt").slice(0,2)]||x.l.pt);
-const show=n=>{const was=!v.paused;k=(n+S.length)%S.length;const x=S[k];v.pause();pl.style.setProperty("--r",x.r);
+let busy=false;const pre=()=>{[1,-1].forEach(d=>{const y=S[(k+d+S.length)%S.length];const im=new Image();im.src=B+y.p})};
+const swap=n=>{const was=!v.paused;k=(n+S.length)%S.length;const x=S[k];v.pause();pl.style.setProperty("--r",x.r);
  while(v.firstChild)v.removeChild(v.firstChild);v.removeAttribute("src");v.poster=B+x.p;v.src=B+x.s;v.load();
  pl.classList.remove("on","go");if(lb)lb.textContent=lab(x);
  const pt=document.getElementById("ptm");if(pt)pt.textContent="0:00 / 0:00";
- if(was){const p=v.play();p&&p.catch(()=>{})}};
+ let done=false;const fin=()=>{if(done)return;done=true;pl.classList.remove("sw");busy=false;if(was){const p=v.play();p&&p.catch(()=>{})}pre()};
+ const im=new Image();im.onload=im.onerror=()=>setTimeout(fin,60);im.src=B+x.p;setTimeout(fin,1400)};
+const show=n=>{if(busy)return;busy=true;pl.classList.add("sw");setTimeout(()=>swap(n),420)};
+pre();
 pl.querySelector(".ca.pv").addEventListener("click",e=>{e.stopPropagation();show(k-1)});
 pl.querySelector(".ca.nx").addEventListener("click",e=>{e.stopPropagation();show(k+1)});
 new MutationObserver(()=>{if(lb)lb.textContent=lab(S[k])}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
