@@ -833,23 +833,23 @@ html:has(#ov.on) #pgs{opacity:0!important}
  .dn .dl button.on,.dn .dl button:hover{opacity:1;color:#f1dcb0}
 }
 /* player de musica */
-.mp{position:relative;z-index:6;background:#171713;padding:clamp(18px,3vw,30px) clamp(14px,4vw,40px) clamp(6px,1.5vw,14px)}
+section#mp{position:relative;z-index:6;background:#171713;padding:clamp(18px,3vw,30px) clamp(14px,4vw,40px) clamp(6px,1.5vw,14px)}
 .mpb{position:relative;max-width:640px;margin:0 auto}
 .mpr{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 10px;border-radius:999px;background:linear-gradient(180deg,rgba(255,244,218,.08),rgba(255,244,218,.03));border:1px solid rgba(226,184,122,.34);box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,240,205,.14)}
 .mpp{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,240,205,.55);background:rgba(20,20,15,.5);color:#f6e6bd;display:grid;place-items:center;cursor:pointer;padding:0}
 .mpp svg{width:18px;height:18px}
-.mpp .i2{display:none}.mp.pl-on .mpp .i1{display:none}.mp.pl-on .mpp .i2{display:block}
+.mpp .i2{display:none}section#mp.pl-on .mpp .i1{display:none}section#mp.pl-on .mpp .i2{display:block}
 .mpt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;cursor:pointer;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit}
 .mpt small{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#e9d3a6;opacity:.8}
 .mpt b{font-family:var(--serif);font-weight:400;font-size:clamp(17px,2.2vw,21px);color:#f6e6bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mpe{display:flex;align-items:flex-end;gap:2px;height:14px;margin-right:2px}
 .mpe i{width:2px;height:4px;background:#e2b87a;border-radius:1px}
-.mp.pl-on .mpe i{animation:mpeq 1s ease-in-out infinite}.mp.pl-on .mpe i:nth-child(2){animation-delay:.2s}.mp.pl-on .mpe i:nth-child(3){animation-delay:.4s}.mp.pl-on .mpe i:nth-child(4){animation-delay:.1s}
+section#mp.pl-on .mpe i{animation:mpeq 1s ease-in-out infinite}section#mp.pl-on .mpe i:nth-child(2){animation-delay:.2s}section#mp.pl-on .mpe i:nth-child(3){animation-delay:.4s}section#mp.pl-on .mpe i:nth-child(4){animation-delay:.1s}
 @keyframes mpeq{0%,100%{height:3px}50%{height:14px}}
 .mpa{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;background:none;color:#f6e6bd;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .35s}
-.mpa svg{width:18px}.mp.open .mpa{transform:rotate(180deg)}
+.mpa svg{width:18px}section#mp.open .mpa{transform:rotate(180deg)}
 .mpl{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:12;max-height:min(52vh,420px);overflow-y:auto;border-radius:22px;background:rgba(23,23,19,.97);border:1px solid rgba(226,184,122,.3);box-shadow:0 30px 70px rgba(0,0,0,.6);padding:8px;display:none;scrollbar-width:thin;scrollbar-color:#8c6a3a transparent}
-.mp.open .mpl{display:block}
+section#mp.open .mpl{display:block}
 .mpl button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--paper);font:400 16px/1.2 var(--serif);text-align:left;padding:13px 16px;border-radius:14px;cursor:pointer}
 .mpl button span{font:400 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;color:#e9d3a6;opacity:.6;width:22px}
 .mpl button:hover{background:rgba(255,240,205,.07)}.mpl button.on{color:#f1dcb0;background:rgba(226,184,122,.12)}
@@ -950,13 +950,13 @@ html:has(#ov.on) #pgs{opacity:0!important}
 .ago{display:block;text-align:center;margin-top:14px;font:400 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;color:#e9d3a6}
 
 /* player colado no fim da foto, largura total */
-.mp{margin-top:0!important;padding:0!important;background:linear-gradient(180deg,rgba(23,23,19,.55),#171713 70%)!important;border-top:1px solid rgba(226,184,122,.35)}
-.mp .mpb{max-width:none!important;margin:0!important}
-.mp .mpr{border-radius:0!important;border:0!important;box-shadow:none!important;background:none!important;min-height:var(--mph,88px);padding:14px clamp(16px,4vw,48px)!important;gap:16px}
-.mp .mpp{width:54px;height:54px}.mp .mpp svg{width:22px;height:22px}
-.mp .mpt b{font-size:clamp(20px,2.6vw,26px)}
+section#mp{margin-top:0!important;padding:0!important;background:linear-gradient(180deg,rgba(23,23,19,.55),#171713 70%)!important;border-top:1px solid rgba(226,184,122,.35)}
+section#mp .mpb{max-width:none!important;margin:0!important}
+section#mp .mpr{border-radius:0!important;border:0!important;box-shadow:none!important;background:none!important;min-height:var(--mph,88px);padding:14px clamp(16px,4vw,48px)!important;gap:16px}
+section#mp .mpp{width:54px;height:54px}section#mp .mpp svg{width:22px;height:22px}
+section#mp .mpt b{font-size:clamp(20px,2.6vw,26px)}
 
-@media(max-width:700px){.mp{--mph:84px}.mp .mpp{width:50px;height:50px}}
+@media(max-width:700px){section#mp{--mph:84px}section#mp .mpp{width:50px;height:50px}}
 
 /* tres pastas: Momentos | Anderson (quadradas) e Grandes Nomes largura total */
 .gf .gfc{aspect-ratio:1/1!important}
