@@ -1041,8 +1041,8 @@ const wa=()=>{if(volOK||ctx)return;try{const C=window.AudioContext||window.webki
 const setVol=v=>{cur=v;if(volOK)a.volume=v;else if(gn)gn.gain.value=v};
 const fadeTo=(v,ms,done)=>{clearInterval(fade);const v0=cur,t0=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms),e=k*k*(3-2*k);setVol(v0+(v-v0)*e);if(k>=1){clearInterval(fade);done&&done()}},40)};
 const start=()=>{if(!want||duck)return;wa();try{ctx&&ctx.resume&&ctx.resume()}catch(_){}setVol(0);const p=a.play();p&&p.then(()=>{if(want&&!duck)fadeTo(VOL,1800);else a.pause();ui()}).catch(()=>{});};
-const stop=()=>{fadeTo(0,450,()=>a.pause())};
-const first=e=>{if(gate&&!gate.hidden)return;if(e&&e.target&&e.target.closest&&e.target.closest("#amb"))return;["pointerdown","touchend","keydown","click"].forEach(t=>removeEventListener(t,first,true));start()};
+const stop=()=>{fadeTo(0,450,()=>a.pause())};window.__alt=()=>{if(a.paused){want=true;duck=false;try{localStorage.setItem("artlive-mute","0")}catch(_){}start()}else{want=false;try{localStorage.setItem("artlive-mute","1")}catch(_){}stop()}ui()};
+const first=e=>{if(gate&&!gate.hidden)return;if(e&&e.target&&e.target.closest&&e.target.closest("#amb,#mp"))return;["pointerdown","touchend","keydown","click"].forEach(t=>removeEventListener(t,first,true));start()};
 ["pointerdown","touchend","keydown","click"].forEach(t=>addEventListener(t,first,true));
 const rmcv=()=>{var c=document.getElementById("gcv");c&&c.remove()};setTimeout(rmcv,4000);const showGate=()=>{if(!gate){rmcv();return}gate.hidden=false;document.documentElement.classList.add("lk");requestAnimationFrame(rmcv)};
 const dissolve=()=>{const c=document.getElementById("gc"),im=document.getElementById("ga");if(!c||!im||!im.naturalWidth)return 0;
@@ -1056,12 +1056,12 @@ const f=n=>{const t=n-T0;x.clearRect(0,0,cw,ch);let live=0;for(const p of P){con
 const enter=()=>{if(!gate||gate.classList.contains("out"))return;gate.classList.add("go");const rm=false;if(!rm)try{dissolve()}catch(_){}want=true;try{localStorage.setItem("artlive-mute","0");sessionStorage.setItem("artlive-in","1");localStorage.setItem("artlive-ent",Date.now())}catch(_){}start();ui();scrollTo(0,0);setTimeout(()=>{gate.classList.add("out");document.documentElement.classList.remove("lk")},rm?0:700);setTimeout(()=>gate.remove(),3200)};
 if(gate)gate.addEventListener("click",enter);
 if(want||document.documentElement.classList.contains("gt")){let sn=0,rl=0,ext=1;try{sn=sessionStorage.getItem("artlive-in")}catch(_){}try{rl=(performance.getEntriesByType("navigation")[0]||{}).type==="reload"}catch(_){}try{ext=!(document.referrer&&document.referrer.indexOf(location.host)>-1)}catch(_){}if(document.documentElement.classList.contains("gt")){showGate()}else{document.documentElement.classList.remove("gt","lk");setVol(0);let done=false;const p=a.play();
- if(p&&p.then)p.then(()=>{done=true;fadeTo(VOL,1800);ui()}).catch(()=>{done=true;const g=()=>{removeEventListener('pointerdown',g);removeEventListener('keydown',g);removeEventListener('scroll',g);if(want){try{start()}catch(_){}}};addEventListener('pointerdown',g,{once:true});addEventListener('keydown',g,{once:true});addEventListener('scroll',g,{once:true,passive:true});ui()});else{done=true}}}
-b.addEventListener("click",e=>{e.stopPropagation();want=!want;try{localStorage.setItem("artlive-mute",want?"0":"1")}catch(_){}
- if(want){start()}else stop();ui()});
+ if(p&&p.then)p.then(()=>{done=true;fadeTo(VOL,1800);ui()}).catch(()=>{done=true;const g=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#mp'))return;removeEventListener('pointerdown',g);removeEventListener('keydown',g);removeEventListener('scroll',g);if(want){try{start()}catch(_){}}};addEventListener('pointerdown',g,{once:true});addEventListener('keydown',g,{once:true});addEventListener('scroll',g,{once:true,passive:true});ui()});else{done=true}}}
+b.addEventListener("click",e=>{e.stopPropagation();want=!a.paused?false:true;try{localStorage.setItem("artlive-mute",want?"0":"1")}catch(_){}
+ if(want){duck=false;start()}else stop();ui()});
 const v=document.getElementById("fvid");
-if(v){v.addEventListener("play",()=>{if(!v.muted){duck=true;stop()}});
- const back=()=>{duck=false;start()};v.addEventListener("pause",back);v.addEventListener("ended",back)}
+document.addEventListener("play",e=>{const x=e.target;if(x&&x.tagName==="VIDEO"&&!x.muted){duck=true;stop()}},true);
+const back=e=>{const x=e.target;if(!x||x.tagName!=="VIDEO")return;if([...document.querySelectorAll("video")].some(o=>!o.paused&&!o.muted&&!o.ended))return;duck=false;if(want)start()};document.addEventListener("pause",back,true);document.addEventListener("ended",back,true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)a.pause();else if(want&&!duck)start()});
 ui()})();
 
