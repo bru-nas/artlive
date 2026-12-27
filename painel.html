@@ -75,6 +75,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--g2);outline-offs
 .trk .ar button{background:none;border:1px solid var(--line);border-radius:8px;width:34px;height:28px;cursor:pointer;color:var(--g1)}
 .trk .ac{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .trk.off{opacity:.55}
+@media(max-width:640px){.trk{grid-template-columns:auto 1fr}.trk .ac{grid-column:1/-1;justify-content:flex-start}}
 .pv{display:grid;gap:14px;justify-items:center;margin-top:20px}
 .pv canvas{width:100%;max-width:520px;height:auto;box-shadow:0 8px 30px #000a;background:#fff}
 .hid{display:none!important}
@@ -190,7 +191,7 @@ $("#fLogin").addEventListener("submit",function(ev){ev.preventDefault();
     if(p.length<6){lmsg("A senha precisa ter pelo menos 6 caracteres.","bad");done();return}
     if(p!==p2){lmsg("As duas senhas não são iguais.","bad");done();return}
     api("signUp",{email:email,password:p,returnSecureToken:true}).then(function(j){return api("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken})}).then(function(){lmsg("Quase lá. Enviamos um e-mail para <b>"+esc(email)+"</b>. Clique no link dele (olhe também o spam) e depois volte aqui, abra a aba Entrar e use o e-mail e a senha que você criou.","ok");done()}).catch(function(e){lmsg(errMsg(e),"bad");done()});return}
-  api("signInWithPassword",{email:email,password:p,returnSecureToken:true}).then(function(j){return afterSignIn(j,j.email||email)}).then(function(){done()}).catch(function(e){S=null;lmsg(errMsg(e),"bad");done()})});
+  api("signInWithPassword",{email:email,password:p,returnSecureToken:true}).then(function(j){return afterSignIn(j,String(j.email||email).toLowerCase())}).then(function(){done()}).catch(function(e){S=null;lmsg(errMsg(e),"bad");done()})});
 $a(".sw button").forEach(function(b){b.addEventListener("click",function(){setMode(b.dataset.m)})});
 
 /* ---------- aplicativo ---------- */
@@ -371,7 +372,10 @@ function tDocs(){
       var pdf=new J({unit:"mm",format:"a4",compress:true});cs.forEach(function(c,i){if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297,undefined,"FAST")});
       var nome=(d.tipo+(d.nome?" "+d.nome:"")+" Artlive").replace(/[^\w\u00C0-\u017F ]+/g,"").trim().replace(/\s+/g,"-")+".pdf",blob=pdf.output("blob");
       var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-      if(ios){var u=URL.createObjectURL(blob);var w=window.open(u,"_blank");if(!w){location.href=u}toast("PDF aberto. Use o botão de compartilhar para salvar.");return}
+      if(ios){var file=null;try{file=new File([blob],nome,{type:"application/pdf"})}catch(_){}
+        var openIt=function(){var u=URL.createObjectURL(blob);location.href=u};
+        if(file&&navigator.canShare&&navigator.canShare({files:[file]})){return navigator.share({files:[file],title:nome}).catch(function(e){if(e&&e.name==="AbortError")return;openIt()})}
+        openIt();return}
       var u2=URL.createObjectURL(blob),a=document.createElement("a");a.href=u2;a.download=nome;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u2)},60000);toast("PDF baixado.")}).then(function(){b.disabled=false;b.textContent=old}).catch(function(e){b.disabled=false;b.textContent=old;toast(e.message||"Não consegui gerar o PDF.",true)})});
   draw()}
 
@@ -379,7 +383,7 @@ function tDocs(){
 setMode("in");
 var sv=null;try{sv=JSON.parse(localStorage.getItem("alp_s")||"null")}catch(_){}
 if(sv&&sv.r){S={id:"",refresh:sv.r,exp:0,email:sv.e||""};show($("#vApp"),true);$("#pane").innerHTML='<p><span class="sp"></span>Entrando…</p>';
-  refreshTok().then(function(){return api("lookup",{idToken:S.id})}).then(function(u){var us=u.users&&u.users[0];if(!us||!us.emailVerified)throw new Error("x");S.email=us.email||S.email;return enterApp(S.email)}).then(startApp).catch(function(){S=null;try{localStorage.removeItem("alp_s")}catch(_){}show($("#vApp"),false);show($("#vLogin"),true)})}
+  refreshTok().then(function(){return api("lookup",{idToken:S.id})}).then(function(u){var us=u.users&&u.users[0];if(!us||!us.emailVerified)throw new Error("x");S.email=String(us.email||S.email).toLowerCase();return enterApp(S.email)}).then(startApp).catch(function(){S=null;try{localStorage.removeItem("alp_s")}catch(_){}show($("#vApp"),false);show($("#vLogin"),true)})}
 else show($("#vLogin"),true);
 })();
 </script>
