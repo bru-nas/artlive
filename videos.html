@@ -1154,6 +1154,9 @@ function apply(D,G){try{
    else if(e.tagName==="VIDEO"){[].slice.call(e.querySelectorAll("source")).forEach(function(s){s.remove()});e.src=u;try{e.load()}catch(_){}}
    else if(e.hasAttribute("data-v")){e.setAttribute("data-v",u)}
   }).catch(function(){})});
+ var N=(D&&D.n)||{};Object.keys(N).forEach(function(k){var e=el("data-ik",k),v=N[k];if(!e||v==null||v==="")return;var b=e.querySelector("b"),im=e.tagName==="IMG"?e:e.querySelector("img");
+   if(e.tagName==="BUTTON"||e.hasAttribute("data-v")){e.setAttribute("aria-label","Assistir "+v);if(b)b.textContent=v;if(im)im.setAttribute("alt",v)}
+   else{if(e.tagName==="IMG")e.setAttribute("alt",v);else e.setAttribute("aria-label",v);var fg=e.closest&&e.closest("figure");var fc=fg&&fg.querySelector("figcaption");if(fc)fc.textContent=v}});
  window.__artliveD=D;window.__artliveG=G;
  if(window.__alApply&&G&&G.m)window.__alApply(G.m);
  if(window.__alFeat&&G&&G.f)window.__alFeat(G.f);
