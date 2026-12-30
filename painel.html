@@ -146,7 +146,7 @@ var PAGES=[
 ];
 var ORIG_MUS=[["At Last","at-last"],["Julia e Vitor","julia-vitor"],["Cannon e Tu És","cannon"],["Careless Whisper","careless"],["Every Breath You Take","every-breath"],["Feeling Good","feeling-good"],["Isn't She Lovely","isnt-she"],["Just the Two of Us","just-the-two"],["Marcha e She","marcha-she"],["Tu és digno de tudo","digno"],["You Gotta Be","gotta-be"],["You Raise Me Up","raise-me-up"],["Never Enough","never-enough"],["Turning Page","turning-page"]];
 var ORIG_C={wa:"5519981230309",waTxt:"(19) 98123-0309",mail:"artliveoficial@gmail.com",ig:"oandersonmusico"};
-var MAXFOTO=450*1024, MAXVID=9*1024*1024, MAXAUD=6*1024*1024;
+var MAXFOTO=450*1024, MAXVID=10.5*1024*1024, MAXAUD=6*1024*1024;
 
 var $=function(s,r){return (r||document).querySelector(s)};
 var $a=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -246,14 +246,16 @@ function loadImg(file){return new Promise(function(res,rej){var u=URL.createObje
 function prepFoto(file){return loadImg(file).then(function(im){var mx=1600,w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,mx/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
   var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
   var q=.86;function step(){return toBlob(c,"image/jpeg",q).then(function(b){if(!b)throw new Error("Não consegui preparar a foto.");if(b.size<=MAXFOTO||q<=.4)return b;q-=.08;return step()})}return step()}).then(readDataUrl)}
-function uploadMedia(id,dataUrl){return db("media/"+id,"PUT",dataUrl)}
-function mediaUrl(id){if(MEDIAURL[id])return MEDIAURL[id];return MEDIAURL[id]=db("media/"+id).then(function(v){if(!v)return "";var m=/^data:([^;]+);base64,(.*)$/.exec(v);if(!m)return v;var b=atob(m[2]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m[1]}))})}
+function uploadMedia(id,dataUrl){var CH=5000000;if(dataUrl.length<=CH)return db("media/"+id,"PUT",dataUrl);
+  var parts=[];for(var i=0;i<dataUrl.length;i+=CH)parts.push(dataUrl.slice(i,i+CH));
+  var p=Promise.resolve();parts.forEach(function(t,k){p=p.then(function(){return db("media/"+id+"/c/"+k,"PUT",t)})});return p}
+function mediaUrl(id){if(MEDIAURL[id])return MEDIAURL[id];return MEDIAURL[id]=db("media/"+id).then(function(v){if(!v)return "";if(typeof v==="object"&&v.c){v=Object.keys(v.c).sort(function(a,b){return a-b}).map(function(k){return v.c[k]}).join("")}var m=/^data:([^;]+);base64,(.*)$/.exec(v);if(!m)return v;var b=atob(m[2]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m[1]}))})}
 function pickFile(accept,cb){var i=document.createElement("input");i.type="file";i.accept=accept;i.style.display="none";document.body.appendChild(i);i.addEventListener("change",function(){var f=i.files&&i.files[0];document.body.removeChild(i);if(f)cb(f)});i.click()}
 function abs(pg,u){try{return new URL(u,location.origin+"/"+pg.url).href}catch(_){return u}}
 
 function mediaTab(kind,isVideo){
   var pg=pgOf(pageSel[kind]),pane=$("#pane");
-  pane.innerHTML=(isVideo?'<div id="featBox"></div>':'')+'<div class="tools">'+pageSelect(kind)+'</div><div class="msg info">'+(isVideo?'Para trocar um vídeo, toque em <b>Trocar vídeo</b> e escolha o arquivo. O limite é de 9 MB por vídeo. Se o seu for maior, reduza o tamanho antes (um compressor de vídeo resolve) e envie de novo.':'Toque em <b>Trocar foto</b> e escolha a nova imagem. Ela é ajustada sozinha para carregar rápido no site. Em <b>Ocultar</b>, a foto some da página.')+'</div><div id="lst" class="grid"><p><span class="sp"></span>Carregando…</p></div>';
+  pane.innerHTML=(isVideo?'<div id="featBox"></div>':'')+'<div class="tools">'+pageSelect(kind)+'</div><div class="msg info">'+(isVideo?'Para trocar um vídeo, toque em <b>Trocar vídeo</b> e escolha o arquivo. O limite é de 10 MB por vídeo. Se o seu for maior, reduza o tamanho antes (um compressor de vídeo resolve) e envie de novo.':'Toque em <b>Trocar foto</b> e escolha a nova imagem. Ela é ajustada sozinha para carregar rápido no site. Em <b>Ocultar</b>, a foto some da página.')+'</div><div id="lst" class="grid"><p><span class="sp"></span>Carregando…</p></div>';
   $("#pgSel").addEventListener("change",function(){pageSel[kind]=this.value;mediaTab(kind,isVideo)});
   if(isVideo)featInit();
   loadDoc(pg).then(function(d){
@@ -279,7 +281,7 @@ function featInit(){var f=(SITE.g&&SITE.g.f)||[],seen={};FL=[];FREM=[];
   f.forEach(function(e){if(!e)return;if(e.k){seen[e.k]=1;FL.push({k:e.k,l:e.l||"",on:e.on!==false})}else if(e.id)FL.push({id:e.id,l:e.l||"",r:e.r||16/9,on:e.on!==false})});
   ["o0","o1"].forEach(function(k){if(!seen[k])FL.push({k:k,l:"",on:!f.length})});featDraw()}
 function featDraw(){var box=$("#featBox");if(!box)return;
-  box.innerHTML='<h3 style="margin:6px 0 4px">Player "A primeira experiência" (vídeo grande do começo da home)</h3><div class="msg info">Aqui você coloca mais vídeos <b>na horizontal</b> nesse player, muda o <b>nome</b> de cada um (é o texto que aparece embaixo do vídeo), a ordem, e escolhe quais aparecem. Limite de 9 MB por vídeo. Depois toque em <b>Salvar alterações</b>.</div><div id="flist"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" id="fAdd" type="button">Adicionar vídeo</button><button class="btn ghost" id="fRs" type="button">Voltar ao original</button></div><div class="fl"><button class="btn" id="fSv" type="button">Salvar alterações</button></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0 10px"><h3 style="margin:6px 0 4px">Outros vídeos do site</h3>';
+  box.innerHTML='<h3 style="margin:6px 0 4px">Player "A primeira experiência" (vídeo grande do começo da home)</h3><div class="msg info">Aqui você coloca mais vídeos <b>na horizontal</b> nesse player, muda o <b>nome</b> de cada um (é o texto que aparece embaixo do vídeo), a ordem, e escolhe quais aparecem. Limite de 10 MB por vídeo. Depois toque em <b>Salvar alterações</b>.</div><div id="flist"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" id="fAdd" type="button">Adicionar vídeo</button><button class="btn ghost" id="fRs" type="button">Voltar ao original</button></div><div class="fl"><button class="btn" id="fSv" type="button">Salvar alterações</button></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0 10px"><h3 style="margin:6px 0 4px">Outros vídeos do site</h3>';
   var L=$("#flist");L.innerHTML=FL.map(function(t,i){return '<div class="trk'+(t.on?"":" off")+'" data-i="'+i+'"><div class="ar"><button type="button" class="u" aria-label="Subir">▲</button><button type="button" class="d" aria-label="Descer">▼</button></div><input type="text" class="nm" value="'+esc(t.l||(t.k?FEATORIG[t.k]:""))+'" maxlength="80" placeholder="Nome do vídeo"><div class="ac"><label class="chk"><input type="checkbox" class="on"'+(t.on?" checked":"")+'> Mostrar</label>'+(t.k?'<span class="hint" style="margin:0">vídeo original</span>':'<button type="button" class="btn ghost sm ch">Trocar vídeo</button><button type="button" class="btn ghost sm rm">Apagar</button>')+'</div></div>'}).join("");
   $a(".trk",L).forEach(function(r){var i=+r.dataset.i;
     r.querySelector(".nm").addEventListener("input",function(){FL[i].l=this.value});
@@ -292,7 +294,7 @@ function featDraw(){var box=$("#featBox");if(!box)return;
   $("#fRs").addEventListener("click",function(){if(!confirm("Voltar o player ao original (só os 2 vídeos de antes)?"))return;var ids=FL.filter(function(t){return t.id}).map(function(t){return t.id});db("site/g/f","DELETE").then(function(){ids.forEach(function(id){db("media/"+id,"DELETE").catch(function(){})});if(SITE.g)delete SITE.g.f;toast("Player original de volta.");featInit()}).catch(function(e){toast(e.message,true)})});
   $("#fSv").addEventListener("click",featSave)}
 function featPick(cb){pickFile("video/mp4,video/webm,video/quicktime,video/*",function(f){
-  if(f.size>MAXVID){toast("Esse vídeo tem "+(f.size/1048576).toFixed(1).replace(".",",")+" MB e o limite é 9 MB. Reduza o tamanho e envie de novo.",true);return}
+  if(f.size>MAXVID){toast("Esse vídeo tem "+(f.size/1048576).toFixed(1).replace(".",",")+" MB e o limite é 10 MB. Reduza o tamanho e envie de novo.",true);return}
   toast("Enviando o vídeo…");var u=URL.createObjectURL(f),v=document.createElement("video"),done=false;v.preload="metadata";v.muted=true;
   var bad=function(m){if(done)return;done=true;URL.revokeObjectURL(u);toast(m,true)};
   v.onerror=function(){bad("Não consegui ler esse vídeo. Tente um arquivo MP4.")};
@@ -308,7 +310,7 @@ function featSave(){var vis=FL.filter(function(t){return t.on});if(!vis.length){
   db("site/g/f","PUT",list).then(function(){SITE.g=SITE.g||{};SITE.g.f=list;FREM.forEach(function(id){if(id&&!list.some(function(x){return x.id===id}))db("media/"+id,"DELETE").catch(function(){})});FREM=[];toast("Salvo. O player do site já está atualizado.");b.disabled=false}).catch(function(e){toast(e.message,true);b.disabled=false})}
 function doUpload(pg,n,f,isVideo,card){
   var btn=card.querySelector(".up"),old=btn.textContent,prev=(pageSite(pg).i||{})[n];
-  if(isVideo&&f.size>MAXVID){toast("Esse vídeo tem "+(f.size/1048576).toFixed(1).replace(".",",")+" MB e o limite é 9 MB. Reduza o tamanho e envie de novo.",true);return}
+  if(isVideo&&f.size>MAXVID){toast("Esse vídeo tem "+(f.size/1048576).toFixed(1).replace(".",",")+" MB e o limite é 10 MB. Reduza o tamanho e envie de novo.",true);return}
   if(!isVideo&&!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic)$/i.test(f.name)){toast("Escolha uma foto (JPG ou PNG).",true);return}
   btn.disabled=true;btn.innerHTML='<span class="sp"></span>Enviando';
   var id=rid();

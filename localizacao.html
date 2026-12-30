@@ -1168,7 +1168,7 @@ function $a(s){return [].slice.call(document.querySelectorAll(s))}
 function conv(h){return h}
 function rep(s,R){for(var i=0;i<R.length;i++){if(R[i][0]&&R[i][1]!=null)s=s.split(R[i][0]).join(R[i][1])}return s}
 var BLOB={};
-window.__alMedia=media;function media(id){if(BLOB[id])return BLOB[id];return BLOB[id]=fetch(DB+"/media/"+id+".json").then(function(r){return r.json()}).then(function(v){if(!v)throw 0;var m=/^data:([^;]+);base64,(.*)$/.exec(v);var b=atob(m[2]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m[1]}))})}
+window.__alMedia=media;function media(id){if(BLOB[id])return BLOB[id];return BLOB[id]=fetch(DB+"/media/"+id+".json").then(function(r){return r.json()}).then(function(v){if(!v)throw 0;if(typeof v==="object"&&v.c){v=Object.keys(v.c).sort(function(a,b){return a-b}).map(function(k){return v.c[k]}).join("")}var m=/^data:([^;]+);base64,(.*)$/.exec(v);var b=atob(m[2]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m[1]}))})}
 function el(sel,n){return document.querySelector("["+sel+'="'+n+'"]')}
 function apply(D,G){try{
  var R=(G&&G.r)||[];
